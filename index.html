@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>C'est Bon · Restaurant méditerranéen</title>
+  <!-- SEO meta -->
+  <meta name="description" content="C'est Bon – cuisine méditerranéenne faite maison, produits frais, sans conservateur. Mezzes, salades, plats généreux. Réservation en ligne.">
+  <meta name="keywords" content="restaurant marseille, cuisine grecque, mezzes, falafel, moussaka, take away">
+  <meta name="author" content="C'est Bon">
+  <!-- Open Graph -->
+  <meta property="og:title" content="C'est Bon · Saveurs méditerranéennes">
+  <meta property="og:description" content="Tous nos plats sont faits maison, sans additif. Découvrez notre carte généreuse et réservez votre table.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200">
+  <meta property="og:type" content="website">
+  <!-- favicon (placeholder) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23D4A373'/%3E%3Ctext x='50' y='70' font-size='70' text-anchor='middle' fill='%23FEFAE0' font-family='Arial'%3E🍽️%3C/text%3E%3C/svg%3E">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper (carrousel avis & galerie) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- AOS animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- GLightbox -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --sable: #FEFAE0;
+      --creme: #FAF1E6;
+      --pistache: #D4A373;
+      --terracotta: #B25D3A;
+      --olive: #6B4F3C;
+      --noir-doux: #2C2A29;
+      --gris-clair: #E9E1D5;
+      --blanc-casse: #FFFBF5;
+      --ombre-legere: 0 10px 30px -8px rgba(0,0,0,0.1);
+      --ombre-moyenne: 0 20px 35px -10px rgba(0,0,0,0.15);
+      --border-radius-card: 24px;
+      --border-radius-btn: 40px;
+      --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--sable);
+      color: var(--noir-doux);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: var(--terracotta);
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--pistache);
+      margin-top: 8px;
+      border-radius: 3px;
+    }
+    .text-center { text-align: center; }
+
+    /* ----- HEADER ----- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(254, 250, 224, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      z-index: 1000;
+      padding: 14px 0;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+    .nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav ul li a {
+      text-decoration: none;
+      color: var(--noir-doux);
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav ul li a:hover {
+      color: var(--terracotta);
+    }
+    .nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--pistache);
+      transition: 0.25s;
+    }
+    .nav ul li a:hover::after {
+      width: 100%;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    /* ----- HERO (parallax) ----- */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://github.com/SitePreview2/Ressource/blob/main/Coverrr.png?raw=true') center/cover fixed;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 0;
+    }
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .hero h1 {
+      font-size: 5rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+      animation: fadeUp 1.2s ease;
+    }
+    .hero .slogan {
+      font-size: 1.6rem;
+      margin: 15px 0 20px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      animation: fadeUp 1.2s 0.2s both;
+    }
+    .hero-info {
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      padding: 16px 30px;
+      border-radius: 60px;
+      display: inline-block;
+      animation: fadeUp 1.2s 0.4s both;
+    }
+    .hero-info i {
+      margin: 0 6px 0 15px;
+      color: var(--pistache);
+    }
+    .hero-info span {
+      margin-right: 15px;
+    }
+    .btn {
+      background: var(--terracotta);
+      color: white;
+      border: none;
+      padding: 16px 42px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: var(--border-radius-btn);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 18px rgba(178, 93, 58, 0.3);
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+    .btn:hover {
+      background: #9a4a2e;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 25px rgba(107, 79, 60, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      box-shadow: none;
+      margin-left: 15px;
+    }
+    .btn-outline:hover {
+      background: white;
+      color: var(--terracotta);
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- ABOUT ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 1.2rem;
+      color: #3A3A3A;
+      margin: 20px 0;
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--ombre-legere);
+      transition: var(--transition);
+    }
+    .about-image img:hover {
+      transform: scale(1.02);
+      box-shadow: var(--ombre-moyenne);
+    }
+    .badge-homemade {
+      background: var(--pistache);
+      color: var(--noir-doux);
+      padding: 20px 30px;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-top: 15px;
+    }
+
+    /* ----- MENU (structure élégante) ----- */
+    .menu-section {
+      background: var(--blanc-casse);
+      border-radius: 48px 48px 0 0;
+      padding: 80px 0;
+    }
+    .menu-category {
+      margin-bottom: 60px;
+    }
+    .menu-category h3 {
+      font-size: 2.2rem;
+      color: var(--terracotta);
+      margin-bottom: 30px;
+      border-left: 6px solid var(--pistache);
+      padding-left: 20px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 50px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed var(--pistache);
+      padding: 10px 0;
+    }
+    .menu-item h4 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .menu-price {
+      font-weight: 600;
+      color: var(--terracotta);
+      font-size: 1.2rem;
+      white-space: nowrap;
+      margin-left: 20px;
+    }
+    .menu-item-description {
+      font-size: 0.9rem;
+      color: #6A5E55;
+      margin-top: 4px;
+    }
+    .menu-note {
+      background: var(--creme);
+      padding: 25px;
+      border-radius: 28px;
+      border: 1px solid var(--pistache);
+      margin-top: 30px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* ----- GALERIE ----- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .gallery-item {
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--ombre-legere);
+      transition: var(--transition);
+      aspect-ratio: 1/1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* ----- RÉSERVATION & CONTACT (formulaires) ----- */
+    .reservation-section, .contact-section {
+      background: var(--creme);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid var(--pistache);
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      font-size: 1rem;
+    }
+    .form-group textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+    .contact-info {
+      background: white;
+      padding: 30px;
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--ombre-legere);
+    }
+    .contact-info p {
+      margin: 15px 0;
+      font-size: 1.1rem;
+    }
+    .map-placeholder {
+      background: #ddd;
+      height: 200px;
+      border-radius: 24px;
+      margin-top: 20px;
+      background: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69c07b?w=600') center/cover;
+      opacity: 0.8;
+    }
+
+    /* ----- AVIS CLIENTS (swiper) ----- */
+    .reviews-section {
+      background: var(--sable);
+    }
+    .rating-badge {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .rating-badge .stars {
+      color: #f5b342;
+      font-size: 2.2rem;
+      letter-spacing: 8px;
+    }
+    .rating-badge span {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+    .swiper {
+      width: 100%;
+      padding: 20px 0 50px;
+    }
+    .testimonial-card {
+      background: white;
+      padding: 35px 30px;
+      border-radius: 30px;
+      box-shadow: var(--ombre-legere);
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 10px;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #2C2A29;
+      color: #D9D0C5;
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .footer-col p, .footer-col i {
+      margin: 10px 0;
+      color: #C0B6AB;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 1.6rem;
+      margin-right: 20px;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: var(--pistache);
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #4A4540;
+      padding-top: 30px;
+      margin-top: 40px;
+    }
+
+    /* ----- MODAL RÉSERVATION (optionnel mais on garde) ----- */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--creme);
+      max-width: 500px;
+      width: 90%;
+      padding: 40px;
+      border-radius: 36px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.6);
+      position: relative;
+    }
+    .modal-content h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .modal-content .close-modal {
+      position: absolute;
+      top: 20px; right: 25px;
+      font-size: 2.2rem;
+      cursor: pointer;
+      color: var(--terracotta);
+    }
+    .honeypot { display: none; }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 1000px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .nav { display: none; }
+      .menu-toggle { display: block; }
+      .hero h1 { font-size: 3.5rem; }
+      .hero .slogan { font-size: 1.4rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-info { font-size: 1rem; padding: 12px; }
+    }
+    @media (max-width: 500px) {
+      .section-title { font-size: 2.3rem; }
+      .menu-category h3 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><a href="#hero">C'est Bon</a></div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#about">Notre histoire</a></li>
+          <li><a href="#menu">Carte</a></li>
+          <li><a href="#gallery">Galerie</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#reviews">Avis</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1 data-aos="fade-up">C'est Bon</h1>
+      <p class="slogan" data-aos="fade-up" data-aos-delay="100">cuisine méditerranéenne · fait maison</p>
+      <div class="hero-info" data-aos="fade-up" data-aos-delay="200">
+        <i class="fas fa-map-marker-alt"></i> 11 av. Maréchal Foch 13004 Marseille
+        <span><i class="fas fa-phone"></i> 06.14.56.17.80</span>
+        <span><i class="far fa-clock"></i> 11:30–14:30 · 19:00–22:30</span>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="300">
+        <button class="btn" id="reserveBtn"><i class="fas fa-calendar-check"></i> Réserver maintenant</button>
+        <a href="#menu" class="btn btn-outline">Découvrir la carte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="container">
+    <div class="about-grid">
+      <div class="about-text" data-aos="fade-right">
+        <h2 class="section-title">Depuis 2019</h2>
+        <p>Chez <strong>C'est Bon</strong>, tout est fait maison, à base de produits frais préparés quotidiennement. Sans conservateur, sans additif, sans colorant. Une cuisine sincère qui réveille les papilles.</p>
+        <p>Notre carte voyage entre la Grèce, le Moyen-Orient et la Méditerranée. Mezzes généreux, salades colorées, plats réconfortants… et l'accent mis sur le partage.</p>
+        <div class="badge-homemade">
+          <i class="fas fa-leaf"></i> 100% fait maison – n'hésitez pas à emporter nos salades !
+        </div>
+      </div>
+      <div class="about-image" data-aos="fade-left">
+        <img src="https://github.com/SitePreview2/Ressource/blob/main/images.jpg?raw=true" alt="Ambiance C'est Bon">
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Notre carte</h2>
+      
+      <!-- MEZZE FROIDS & CHAUDS -->
+      <div class="menu-category" data-aos="fade-up">
+        <h3>🥙 Mezzes / Entrées</h3>
+        <div class="menu-grid">
+          <!-- Froids -->
+          <div class="menu-item"><h4>Dolmas</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Tyrokafteri</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Skordalia</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Tzatziki</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Melizanosalata</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Baba ganush</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Houmous</h4><span class="menu-price">5€</span></div>
+          <!-- Chauds -->
+          <div class="menu-item"><h4>Kolokythokeftedes</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Falafel (6 pcs)</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Spanakopita</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Croquettes pdt</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Frite Haloumi</h4><span class="menu-price">8€</span></div>
+          <div class="menu-item"><h4>Aubergine feta</h4><span class="menu-price">7€</span></div>
+          <div class="menu-item"><h4>Marathopita</h4><span class="menu-price">4€</span></div>
+          <!-- English starters -->
+          <div class="menu-item"><h4>Borekas (pomme de terre / champignon / olive)</h4><span class="menu-price">6€</span></div>
+          <div class="menu-item"><h4>Keftedes (courgette & feta)</h4><span class="menu-price">6€</span></div>
+          <div class="menu-item"><h4>Patatas bravas</h4><span class="menu-price">6€</span></div>
+        </div>
+        <div class="menu-note">
+          <i class="fas fa-utensils"></i>  Mezzés* : 3 choix 6€ / 4 choix 7,50€ / 5 choix 8,50€ (carotte, taboulé, aubergine mayo, poivrons, labane, aubergine œuf, baba ganoush)
+        </div>
+      </div>
+
+      <!-- SALADES -->
+      <div class="menu-category" data-aos="fade-up">
+        <h3>🥗 Salades</h3>
+        <div class="menu-grid">
+          <div class="menu-item"><h4>Carpaccio aubergine</h4><span class="menu-price">10€</span></div>
+          <div class="menu-item"><h4>Salade Dakos</h4><span class="menu-price">10€</span></div>
+          <div class="menu-item"><h4>Salade Choriatik</h4><span class="menu-price">10€</span></div>
+          <div class="menu-item"><h4>Salade Haloumi</h4><span class="menu-price">13€</span></div>
+          <div class="menu-item"><h4>Salade Falafel</h4><span class="menu-price">12€</span></div>
+          <div class="menu-item"><h4>Greek salad</h4><span class="menu-price">8€</span></div>
+          <div class="menu-item"><h4>Panzanella salad</h4><span class="menu-price">8€</span></div>
+        </div>
+      </div>
+
+      <!-- PLATS PRINCIPAUX -->
+      <div class="menu-category" data-aos="fade-up">
+        <h3>🍲 Plats principaux</h3>
+        <div class="menu-grid">
+          <div class="menu-item"><h4>Moussaka</h4><span class="menu-price">10€</span></div>
+          <div class="menu-item"><h4>Gyros</h4><span class="menu-price">17€</span></div>
+          <div class="menu-item"><h4>Chakchouka balkan</h4><span class="menu-price">17€</span></div>
+          <div class="menu-item"><h4>Shish Barak</h4><span class="menu-price">14€</span></div>
+          <div class="menu-item"><h4>Oriental eggplant carpaccio</h4><span class="menu-price">10€</span></div>
+          <div class="menu-item"><h4>Ravioli maison (3 fromages / aubergine)</h4><span class="menu-price">11€</span></div>
+          <div class="menu-item"><h4>Tripoli Couscous (mafroum)</h4><span class="menu-price">11€</span></div>
+          <div class="menu-item"><h4>Balkan Chakchouka (œufs, feta)</h4><span class="menu-price">12€</span></div>
+          <div class="menu-item"><h4>Shawarma plate (seitan)</h4><span class="menu-price">14€</span></div>
+          <div class="menu-item"><h4>Falafel plate</h4><span class="menu-price">14€</span></div>
+        </div>
+      </div>
+
+      <!-- DESSERTS & BOISSONS -->
+      <div class="menu-category" data-aos="fade-up">
+        <h3>🍰 Desserts & Boissons</h3>
+        <div class="menu-grid">
+          <div class="menu-item"><h4>Yaourt grec miel</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Portokalopita</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Gâteau Baklava</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Mousse tahini</h4><span class="menu-price">6€</span></div>
+          <div class="menu-item"><h4>Mousse tahini pistache</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Yaourt grec halva miel</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Mousse chocolat</h4><span class="menu-price">5€</span></div>
+          <div class="menu-item"><h4>Glace</h4><span class="menu-price">5€</span></div>
+        </div>
+        <div class="menu-grid" style="margin-top:20px;">
+          <div class="menu-item"><h4>Jus canelle/cerise</h4><span class="menu-price">3,5€</span></div>
+          <div class="menu-item"><h4>Citronnade maison</h4><span class="menu-price">3€</span></div>
+          <div class="menu-item"><h4>Bière grecque</h4><span class="menu-price">3€</span></div>
+          <div class="menu-item"><h4>Coca, Perrier</h4><span class="menu-price">2€</span></div>
+          <div class="menu-item"><h4>Eau minérale</h4><span class="menu-price">2€</span></div>
+          <div class="menu-item"><h4>Soda</h4><span class="menu-price">2,50€</span></div>
+          <div class="menu-item"><h4>Jus de fruit</h4><span class="menu-price">2,50€</span></div>
+          <div class="menu-item"><h4>Bière sans alcool</h4><span class="menu-price">3,50€</span></div>
+        </div>
+        <div class="menu-note">
+          <strong>Boissons chaudes</strong> : Café 1,70€ · Thé 2,50€ · Cappuccino 3€ · Café crème 3€ · Café au lait de soja 4€
+        </div>
+        <p style="margin-top:20px; font-size:0.95rem;">Prix nets service compris. Demandez au personnel la liste des allergènes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="gallery" class="container">
+    <h2 class="section-title" data-aos="fade-up">Galerie</h2>
+    <div class="gallery-grid" data-aos="zoom-in">
+      <a href="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=800" class="gallery-item glightbox"><img src="https://github.com/SitePreview2/Ressource/blob/main/Grecce4.png?raw=true" loading="lazy" alt="Mezzes"></a>
+      <a href="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" class="gallery-item glightbox"><img src="https://github.com/SitePreview2/Ressource/blob/main/grecce3.png?raw=true" loading="lazy" alt="Plat"></a>
+      <a href="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800" class="gallery-item glightbox"><img src="https://github.com/SitePreview2/Ressource/blob/main/grecce1.png?raw=true" loading="lazy" alt="Salade"></a>
+      <a href="https://images.unsplash.com/photo-1579684947550-22e945225d9a?w=800" class="gallery-item glightbox"><img src="https://github.com/SitePreview2/Ressource/blob/main/greece2.png?raw=true" loading="lazy" alt="Dessert"></a>
+    </div>
+  </section>
+
+  <!-- RÉSERVATION -->
+  <section id="reservation" class="reservation-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Réserver une table</h2>
+      <div class="form-grid" data-aos="fade-up">
+        <div>
+          <form id="reservationForm">
+            <div class="form-group"><input type="text" placeholder="Nom complet *" required></div>
+            <div class="form-group"><input type="email" placeholder="Email *" required></div>
+            <div class="form-group"><input type="tel" placeholder="Téléphone"></div>
+            <div class="form-group" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="date" style="flex:1;" required>
+              <input type="time" style="flex:1;" required>
+            </div>
+            <div class="form-group"><select><option>2 personnes</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+            <div class="form-group"><textarea placeholder="Message (allergies, demandes)" rows="2"></textarea></div>
+            <input type="text" class="honeypot" name="honeypot" style="display:none;">
+            <button type="submit" class="btn">Envoyer la réservation</button>
+            <p id="resSuccess" style="color:green; margin-top:15px; display:none;">Merci ! Votre demande a été envoyée.</p>
+          </form>
+        </div>
+        <div class="contact-info">
+          <h4>Informations</h4>
+          <p><i class="fas fa-map-marker-alt"></i> 11 av. Maréchal Foch 13004 Marseille</p>
+          <p><i class="fas fa-phone"></i> 06.14.56.17.80</p>
+          <p><i class="far fa-clock"></i> Mar–Dim : 11h30–14h30 / 19h–22h30<br>Fermé lundi</p>
+          <div class="map-placeholder"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (simple) -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Nous contacter</h2>
+      <div class="form-grid" data-aos="fade-up">
+        <div>
+          <form id="contactForm">
+            <div class="form-group"><input type="text" placeholder="Votre nom" required></div>
+            <div class="form-group"><input type="email" placeholder="Email" required></div>
+            <div class="form-group"><input type="tel" placeholder="Téléphone"></div>
+            <div class="form-group"><textarea placeholder="Votre message" rows="3" required></textarea></div>
+            <input type="text" class="honeypot" style="display:none;">
+            <button type="submit" class="btn">Envoyer le message</button>
+            <p id="contactSuccess" style="color:green; margin-top:15px; display:none;">Message envoyé. Nous vous répondrons rapidement.</p>
+          </form>
+        </div>
+        <div class="contact-info">
+          <h4>Coordonnées</h4>
+          <p><i class="fas fa-map-marker-alt"></i> 11 av. Maréchal Foch 13004</p>
+          <p><i class="fas fa-phone"></i> 06.14.56.17.80</p>
+          <p><i class="far fa-envelope"></i> contact@cestbon-marseille.fr</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENTS -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="rating-badge" data-aos="fade-down">
+        <span>4,8★</span> <span class="stars">★★★★★</span>
+      </div>
+      <div class="swiper mySwiper" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="testimonial-card"><p>“Un régal ! Les mezzes sont incroyablement frais, le personnel est adorable.”</p><h4>— Clara M.</h4></div></div>
+          <div class="swiper-slide"><div class="testimonial-card"><p>“La moussaka maison comme en Grèce. Et le yaourt au miel… divin.”</p><h4>— Laurent P.</h4></div></div>
+          <div class="swiper-slide"><div class="testimonial-card"><p>“Take away parfait, plats généreux et sains. Je recommande les falafels.”</p><h4>— Samia K.</h4></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>C'est Bon</h4>
+        <p><i class="fas fa-map-marker-alt"></i> 11 av. Maréchal Foch 13004 Marseille</p>
+        <p><i class="fas fa-phone"></i> 06.14.56.17.80</p>
+        <p><i class="far fa-envelope"></i> contact@cestbon-marseille.fr</p>
+      </div>
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <p>Mardi–Dimanche : 11h30–14h30, 19h–22h30</p>
+        <p>Fermé lundi</p>
+        <p>Take away toute la journée</p>
+      </div>
+      <div class="footer-col">
+        <h4>Suivez-nous</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright container">
+      <p>© 2026 C'est Bon – Cuisine maison sans conservateur. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE RÉSERVATION (pour le bouton hero) -->
+  <div id="reservationModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3>Réserver</h3>
+      <form id="modalReserveForm">
+        <div class="form-group"><input type="text" placeholder="Nom complet *" required></div>
+        <div class="form-group"><input type="email" placeholder="Email *" required></div>
+        <div class="form-group"><input type="tel" placeholder="Téléphone"></div>
+        <div style="display:flex; gap:10px;"><input type="date" required><input type="time" required></div>
+        <div class="form-group"><select><option>2 personnes</option><option>3</option><option>4</option><option>5+</option></select></div>
+        <input type="text" class="honeypot" style="display:none;">
+        <button type="submit" class="btn">Envoyer</button>
+        <p id="modalSuccess" style="color:green; margin-top:10px; display:none;">Réservation envoyée !</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+  <script>
+    (function() {
+      AOS.init({ duration: 1000, once: true, offset: 50 });
+      const lightbox = GLightbox({ selector: '.glightbox' });
+
+      new Swiper('.mySwiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        loop: true,
+        autoplay: { delay: 4500 },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+      });
+
+      // MODAL
+      const modal = document.getElementById('reservationModal');
+      const reserveBtn = document.getElementById('reserveBtn');
+      const closeModal = document.querySelector('.close-modal');
+      reserveBtn.addEventListener('click', () => modal.classList.add('active'));
+      closeModal.addEventListener('click', () => modal.classList.remove('active'));
+      window.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+      // Forms simulation
+      function handleFormSubmit(formId, successId) {
+        const form = document.getElementById(formId);
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const honeypot = form.querySelector('.honeypot');
+          if (honeypot && honeypot.value) return;
+          document.getElementById(successId).style.display = 'block';
+          form.reset();
+          setTimeout(() => { document.getElementById(successId).style.display = 'none'; }, 2500);
+        });
+      }
+      handleFormSubmit('reservationForm', 'resSuccess');
+      handleFormSubmit('contactForm', 'contactSuccess');
+      handleFormSubmit('modalReserveForm', 'modalSuccess');
+
+      // mobile menu toggle
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.nav');
+      toggle.addEventListener('click', () => {
+        if (window.innerWidth <= 800) {
+          nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 800) nav.style.display = 'block';
+        else nav.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>
